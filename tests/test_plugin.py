@@ -44,17 +44,22 @@ def frontmatter(path):
 
 
 def table_tools(markdown, heading_cell, column):
-    """Backticked names in one column of the table whose header row starts with `heading_cell`."""
-    names, in_table = [], False
-    for line in markdown.splitlines():
-        if line.startswith("| " + heading_cell):
-            in_table = True
-            continue
-        if in_table:
-            if not line.startswith("|"):
-                break
-            cell = line.split("|")[column + 1]
-            names += re.findall(r"`([^`]+)`", cell)
+    """Tool names in one column of the table whose header row starts with `heading_cell`; every row must have one."""
+    lines = markdown.splitlines()
+    header = next((i for i, line in enumerate(lines) if line.startswith("| " + heading_cell)), None)
+    if header is None:
+        return []
+    if not re.fullmatch(r"\|[-:| ]+\|", lines[header + 1]):
+        raise AssertionError(f"expected the line under the table header, got: {lines[header + 1]}")
+    names = []
+    for line in lines[header + 2:]:
+        if not line.startswith("|"):
+            break
+        cell = line.split("|")[column + 1]
+        name = re.fullmatch(r"\s*`([^`]+)`\s*", cell)
+        if not name:
+            raise AssertionError(f"expected one backticked tool name, got {cell!r} in: {line}")
+        names.append(name.group(1))
     return names
 
 
