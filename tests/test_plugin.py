@@ -44,17 +44,22 @@ def frontmatter(path):
 
 
 def table_tools(markdown, heading_cell, column):
-    """Backticked names in one column of the table whose header row starts with `heading_cell`."""
-    names, in_table = [], False
-    for line in markdown.splitlines():
-        if line.startswith("| " + heading_cell):
-            in_table = True
-            continue
-        if in_table:
-            if not line.startswith("|"):
-                break
-            cell = line.split("|")[column + 1]
-            names += re.findall(r"`([^`]+)`", cell)
+    """Tool names in one column of the table whose header row starts with `heading_cell`; every row must have one."""
+    lines = markdown.splitlines()
+    header = next((i for i, line in enumerate(lines) if line.startswith("| " + heading_cell)), None)
+    if header is None:
+        return []
+    if not re.fullmatch(r"\|[-:| ]+\|", lines[header + 1]):
+        raise AssertionError(f"expected the line under the table header, got: {lines[header + 1]}")
+    names = []
+    for line in lines[header + 2:]:
+        if not line.startswith("|"):
+            break
+        cell = line.split("|")[column + 1]
+        name = re.fullmatch(r"\s*`([^`]+)`\s*", cell)
+        if not name:
+            raise AssertionError(f"expected one backticked tool name, got {cell!r} in: {line}")
+        names.append(name.group(1))
     return names
 
 
@@ -205,10 +210,12 @@ class Skills(unittest.TestCase):
                 self.assertTrue(1 <= len(fields["name"]) <= 64)
                 self.assertTrue(1 <= len(fields["description"]) <= 1024)
 
-    def test_guide_lists_every_hosted_tool_once(self):
+    def test_guide_table_lists_only_hosted_tools_once(self):
         guide = (ROOT / "skills/octen-search-guide/SKILL.md").read_text(encoding="utf-8")
         listed = table_tools(guide, "The task needs", column=1)
-        self.assertCountEqual(listed, hosted_tools())
+        self.assertTrue(listed)
+        self.assertCountEqual(listed, set(listed))
+        self.assertLessEqual(set(listed), set(hosted_tools()))
 
     def test_guide_names_no_unknown_tool(self):
         guide = (ROOT / "skills/octen-search-guide/SKILL.md").read_text(encoding="utf-8")
@@ -225,8 +232,11 @@ class Readme(unittest.TestCase):
     def setUp(self):
         self.readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    def test_tool_table_lists_every_hosted_tool_once(self):
-        self.assertCountEqual(table_tools(self.readme, "Tool", column=0), hosted_tools())
+    def test_tool_table_lists_only_hosted_tools_once(self):
+        listed = table_tools(self.readme, "Tool", column=0)
+        self.assertTrue(listed)
+        self.assertCountEqual(listed, set(listed))
+        self.assertLessEqual(set(listed), set(hosted_tools()))
 
     def test_relative_links_and_anchors_resolve(self):
         def anchors(markdown):

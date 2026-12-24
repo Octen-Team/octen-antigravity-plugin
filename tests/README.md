@@ -4,7 +4,7 @@
 
 - `plugin.json` validates against the official schema (pinned in `fixtures/plugin.schema.json`) and has every field the Marketplace requires; the version is a stable `MAJOR.MINOR.PATCH` release; the logo is a valid square 8-bit RGB or RGBA PNG of at least 128 px with transparent padding.
 - `mcp_config.json` bundles only the hosted Octen server and carries no credentials, so users sign in with OAuth.
-- Each skill's frontmatter follows the spec, and the guide and the README list exactly the hosted tools pinned in `fixtures/hosted-tools.json`.
+- Each skill's frontmatter follows the spec, and every tool the guide and the README list is one of the hosted tools pinned in `fixtures/hosted-tools.json`, listed once.
 - README links to local files and headings resolve.
 - Tracked text files and their names contain no Chinese, Japanese or Korean characters.
 

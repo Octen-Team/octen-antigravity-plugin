@@ -1,5 +1,5 @@
 {
-  "source": "tools/list on https://mcp.octen.ai/mcp (octen-mcp 0.8.0), 2026-11-23",
+  "source": "tools/list on https://mcp.octen.ai/mcp (octen-mcp 0.12.3), 2026-12-24",
   "tools": [
     "search",
     "news_search",
@@ -11,6 +11,18 @@
     "extract",
     "image_search",
     "design_search",
-    "video_search"
+    "video_search",
+    "monitor_list",
+    "monitor_get",
+    "monitor_runs",
+    "monitor_run",
+    "monitor_events",
+    "monitor_preview",
+    "monitor_create",
+    "monitor_update",
+    "monitor_delete",
+    "monitor_trigger",
+    "search_agent",
+    "search_agent_result"
   ]
 }

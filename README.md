@@ -38,7 +38,7 @@ There is no API key to copy into Antigravity and nothing else to install. The MC
 | `design_search` | Real web page, app screen and slide designs, with their colours and fonts, and HTML for page sections |
 | `video_search` | Videos by text query (beta: access is by request) |
 
-All tools are read-only.
+The [MCP server page](https://docs.octen.ai/integrations/octen-mcp-server) describes every tool.
 
 ### Skill
 

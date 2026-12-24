@@ -9,9 +9,11 @@ description: >-
 
 # Octen search guide
 
-The Octen MCP server in this plugin provides eleven read-only tools. Each tool's
-schema lists its parameters; this guide is about choosing between them and
-chaining them well.
+The Octen tools come from Octen's hosted MCP server. The server decides which
+tools exist and what each one takes, so read a tool's own description and schema
+for its parameters. This guide is about choosing between the tools and chaining
+them well. It does not list every tool, and a tool it does not mention is still
+fine to use.
 
 ## Choose the tool
 
@@ -48,9 +50,8 @@ chaining them well.
 
 - `search` or `broad_search`: prefer `search`. For a straight comparison of two
   known things, make two `search` calls; two companies go in one
-  `business_search` query instead. Call `broad_search` once: for broader coverage
-  raise `max_queries` (default 5, up to 30), and follow up on gaps with `search`
-  or `extract` rather than calling it again.
+  `business_search` query instead. Call `broad_search` once, and follow up on
+  gaps with `search` or `extract` rather than calling it again.
 - `news_search` or `broad_search`: one news topic is `news_search`. A question
   that spans several recent events or angles is one `broad_search`, not repeated
   `news_search` calls.
