@@ -9,9 +9,11 @@ description: >-
 
 # Octen search guide
 
-The Octen MCP server in this plugin provides eleven read-only tools. Each tool's
-schema lists its parameters; this guide is about choosing between them and
-chaining them well.
+The Octen tools come from Octen's hosted MCP server. The server decides which
+tools exist and what each one takes, so read a tool's own description and schema
+for its parameters. This guide is about choosing between the tools and chaining
+them well. It does not list every tool, and a tool it does not mention is still
+fine to use.
 
 ## Choose the tool
 

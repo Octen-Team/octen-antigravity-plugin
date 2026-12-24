@@ -205,10 +205,12 @@ class Skills(unittest.TestCase):
                 self.assertTrue(1 <= len(fields["name"]) <= 64)
                 self.assertTrue(1 <= len(fields["description"]) <= 1024)
 
-    def test_guide_lists_every_hosted_tool_once(self):
+    def test_guide_table_lists_only_hosted_tools_once(self):
         guide = (ROOT / "skills/octen-search-guide/SKILL.md").read_text(encoding="utf-8")
         listed = table_tools(guide, "The task needs", column=1)
-        self.assertCountEqual(listed, hosted_tools())
+        self.assertTrue(listed)
+        self.assertCountEqual(listed, set(listed))
+        self.assertLessEqual(set(listed), set(hosted_tools()))
 
     def test_guide_names_no_unknown_tool(self):
         guide = (ROOT / "skills/octen-search-guide/SKILL.md").read_text(encoding="utf-8")
@@ -225,8 +227,11 @@ class Readme(unittest.TestCase):
     def setUp(self):
         self.readme = (ROOT / "README.md").read_text(encoding="utf-8")
 
-    def test_tool_table_lists_every_hosted_tool_once(self):
-        self.assertCountEqual(table_tools(self.readme, "Tool", column=0), hosted_tools())
+    def test_tool_table_lists_only_hosted_tools_once(self):
+        listed = table_tools(self.readme, "Tool", column=0)
+        self.assertTrue(listed)
+        self.assertCountEqual(listed, set(listed))
+        self.assertLessEqual(set(listed), set(hosted_tools()))
 
     def test_relative_links_and_anchors_resolve(self):
         def anchors(markdown):
